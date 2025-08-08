@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Privacy Policy - DrinkWater HealthGuide</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    
+    <!-- 配置Tailwind自定义主题 -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#165DFF',
+                        dark: '#1D2129',
+                    },
+                    fontFamily: {
+                        inter: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .pdf-container {
+                height: calc(100vh - 4rem);
+            }
+        }
+    </style>
+</head>
+<body class="font-inter bg-gray-100 text-dark">
+    <!-- 导航栏 -->
+    <header class="bg-white shadow-sm">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo和标题 -->
+                <div class="flex items-center space-x-2">
+                    <a href="index.html" class="flex items-center space-x-2">
+                        <div class="w-8 h-8 rounded-lg bg-primary flex items-center justify-center">
+                            <i class="fa fa-cube text-white"></i>
+                        </div>
+                        <span class="text-lg font-bold text-dark">DrinkWater HealthGuide</span>
+                    </a>
+                    <span class="text-gray-400">/</span>
+                    <span class="text-gray-600">Privacy Policy</span>
+                </div>
+                
+                <!-- 操作按钮 -->
+                <div class="flex items-center space-x-4">
+                    <a href="privacy-policy.pdf" download class="text-gray-600 hover:text-primary transition-colors">
+                        <i class="fa fa-download mr-1"></i> Download
+                    </a>
+                    <a href="index.html" class="text-gray-600 hover:text-primary transition-colors">
+                        <i class="fa fa-home mr-1"></i> Home
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- PDF查看区域 -->
+    <main class="pdf-container overflow-auto">
+        <div class="w-full h-full flex items-center justify-center p-4">
+            <!-- 加载PDF文件 -->
+            <embed src="privacy-policy.pdf" type="application/pdf" width="100%" height="100%" class="max-w-5xl shadow-lg bg-white">
+            
+            <!-- 备用内容 - 当浏览器不支持embed标签时显示 -->
+            <div class="text-center hidden">
+                <h2 class="text-xl font-bold mb-4">Privacy Policy</h2>
+                <p class="mb-4">Your browser does not support PDF viewing.</p>
+                <a href="privacy-policy.pdf" class="inline-flex items-center px-4 py-2 bg-primary text-white rounded-lg hover:bg-primary/90 transition-colors">
+                    <i class="fa fa-download mr-2"></i> Download PDF
+                </a>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // 检查PDF是否加载成功
+        document.addEventListener('DOMContentLoaded', function() {
+            const embed = document.querySelector('embed');
+            const fallback = embed.nextElementSibling;
+            
+            embed.addEventListener('error', function() {
+                embed.classList.add('hidden');
+                fallback.classList.remove('hidden');
+            });
+        });
+    </script>
+</body>
+</html>

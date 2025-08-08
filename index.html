@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AppName - Official Website</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    
+    <!-- 配置Tailwind自定义主题 -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#165DFF',
+                        secondary: '#36CFC9',
+                        dark: '#1D2129',
+                        light: '#F2F3F5'
+                    },
+                    fontFamily: {
+                        inter: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .content-auto {
+                content-visibility: auto;
+            }
+            .transition-custom {
+                transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            }
+        }
+    </style>
+</head>
+<body class="font-inter text-dark antialiased min-h-screen">
+    <!-- 导航栏 -->
+    <header class="fixed top-0 left-0 right-0 bg-white/90 backdrop-blur-sm z-50 transition-custom shadow-sm">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16 md:h-20">
+                <!-- Logo -->
+                <a href="index.html" class="flex items-center space-x-2">
+                    <img src="Group.png" alt="App Logo" class="w-10 h-10 rounded-lg object-contain">
+                    <span class="text-xl font-bold text-dark">DrinkWater HealthGuide</span>
+                </a>
+                
+                <!-- 桌面导航 -->
+                <nav class="hidden md:flex items-center space-x-8">
+                    <a href="index.html" class="text-primary font-medium transition-custom">Home</a>
+                    <a href="privacy-policy-viewer.html" target="_blank" 
+                       class="text-dark hover:text-primary font-medium transition-custom">
+                        Privacy Policy
+                    </a>
+                    <a href="terms-of-service-viewer.html" target="_blank" 
+                       class="text-dark hover:text-primary font-medium transition-custom">
+                        Terms of Service
+                    </a>
+                    <a href="mailto:xianggu@yueyuquan.com" class="text-dark hover:text-primary font-medium transition-custom">Support</a>
+                </nav>
+                
+                <!-- 移动端菜单按钮 -->
+                <button id="mobile-menu-button" class="md:hidden text-dark hover:text-primary focus:outline-none">
+                    <i class="fa fa-bars text-2xl"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- 移动端导航菜单 -->
+        <div id="mobile-menu" class="md:hidden hidden bg-white border-t">
+            <div class="container mx-auto px-4 py-3 space-y-3">
+                <a href="index.html" class="block py-2 text-primary font-medium transition-custom">Home</a>
+                <a href="privacy-policy-viewer.html" target="_blank" 
+                   class="block py-2 text-dark hover:text-primary font-medium transition-custom">
+                    Privacy Policy
+                </a>
+                <a href="terms-of-service-viewer.html" target="_blank" 
+                   class="block py-2 text-dark hover:text-primary font-medium transition-custom">
+                    Terms of Service
+                </a>
+                <a href="mailto:xianggu@yueyuquan.com" class="block py-2 text-dark hover:text-primary font-medium transition-custom">Support</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- 主内容区 -->
+    <main class="pt-16 md:pt-20">
+        <!-- 英雄区域 - 使用自定义背景图片 -->
+        <section class="py-20 md:py-32 min-h-[calc(100vh-4rem)] flex items-center justify-center">
+            <!-- 背景图片 -->
+            <div class="absolute inset-0 z-0">
+                <!-- 替换为您的自定义图片路径 -->
+                <img src="gt.png" alt="App background" 
+                     class="w-full h-full object-cover" />
+                <!-- 半透明遮罩，使文字更清晰 -->
+                <div class="absolute inset-0 bg-dark/30"></div>
+            </div>
+            
+            
+        </section>
+    </main>
+
+    <!-- JavaScript -->
+    <script>
+        // 移动端菜单切换
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+            // 切换图标
+            const icon = mobileMenuButton.querySelector('i');
+            if (mobileMenu.classList.contains('hidden')) {
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            } else {
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-times');
+            }
+        });
+        
+        // 滚动时导航栏样式变化
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 10) {
+                header.classList.add('shadow-md');
+                header.classList.remove('shadow-sm');
+            } else {
+                header.classList.remove('shadow-md');
+                header.classList.add('shadow-sm');
+            }
+        });
+    </script>
+</body>
+</html>
